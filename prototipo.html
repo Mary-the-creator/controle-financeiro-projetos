@@ -1,36 +1,44 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Financeiro de Projetos</title><style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font:14px/1.45 'Visby CF','Century Gothic',Urbanist,'Segoe UI',Arial,sans-serif;background:#eef1f5;color:#1c2733;width:1280px;min-height:800px}
-.top{height:56px;background:#fff;border-bottom:4px solid #aec90b;color:#004c94;display:flex;align-items:center;gap:28px;padding:0 24px}
-.logo{font-weight:700;font-size:17px}.logo{border-left:2px solid #dde3ea;padding-left:20px;color:#004c94}
-.top span{color:#3c3c3c;font-size:13px}.top .me{margin-left:auto;width:30px;height:30px;border-radius:50%;background:#004c94;color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
-main{padding:22px 32px 32px}
-.crumb{color:#6b7b8c;font-size:12px;margin-bottom:4px}
-h1{font-size:23px;margin-bottom:16px;letter-spacing:-.3px}
-h3{font-size:14px;margin-bottom:12px}
-.card{background:#fff;border:1px solid #dde3ea;border-radius:10px;padding:18px;box-shadow:0 1px 3px #0000000a}
+body{font:14px/1.43 'Times New Roman',Tinos,'Liberation Serif',serif;background:#fff;color:#2e2e2e;width:1125px;min-height:906px;display:flex;flex-direction:column}
+.hdr{background:#ececec;height:120px;position:relative}.hdr>img{position:absolute;left:20px;top:8px}
+.srch{position:absolute;border:1px solid #999;border-radius:4px;background:#fff;height:32px;padding:6px 14px;font-size:14px;color:#444}.srch:after{content:'⌕';position:absolute;right:14px;top:4px;font-size:17px}
+.links{position:absolute;right:20px;top:66px;display:flex;gap:20px;align-items:center;color:#777;font-size:14px;height:46px}
+.links sup,.bdg{background:#c9302c;color:#fff;border-radius:9px;font-size:11px;padding:1px 5px;vertical-align:1px;margin-left:3px}
+.av{width:42px;height:42px;border-radius:50%;background:#024593;color:#fff;display:grid;place-items:center;font-size:13px}
+.nav{background:#024593;height:51px;color:#fff;display:flex;justify-content:center;gap:32px;align-items:center;font-size:15px;border-bottom:1px solid #01336d}
+.band{background:#eff3f4;border-bottom:1px solid #ddd;height:111px;padding:24px 100px;position:relative;color:#000}.band .bc{display:flex;flex-wrap:wrap;gap:0 18px;width:600px;line-height:20px}.band .bc i{font-style:normal;font-weight:700}.band .bc .last{width:100%;margin-top:20px;padding-left:2px}
+.sheet{margin:30px 94px 90px;border:1px solid #ddd;border-radius:4px;box-shadow:0 1px 2px #0000000d}
+.sheet>.th{padding:16px 20px 12px;border-bottom:1px solid #e5e5e5}.sheet h1{font-weight:400;font-size:30px;line-height:36px}.sheet .th a{color:#024593;font-size:14px}
+.sheet>.bd{padding:22px 21px}
+.ft{margin-top:auto;background:#ececec;height:110px;position:relative}.ft img{position:absolute;left:256px;top:42px}
+.soc{position:absolute;left:550px;top:39px;display:flex;gap:17px}.soc b{width:40px;height:40px;border-radius:50%;background:#024593;color:#fff;display:grid;place-items:center;font:700 19px Arial}
+.proto{position:absolute;right:12px;bottom:6px;font-size:11px;color:#777}
+h3{font-size:16px;margin-bottom:10px;font-weight:700}
+.card{background:#fff;border:1px solid #ddd;border-radius:4px;padding:14px}
 .row{display:flex;gap:16px;margin-bottom:16px}.row>*{flex:1;min-width:0}
-.f label{display:block;font-size:12px;color:#55677a;margin-bottom:4px;font-weight:600}
-.in{border:1px solid #c6d0da;border-radius:6px;padding:8px 11px;background:#fff;min-height:37px}
-.ro{background:#f2f5f8;color:#66778a}
-.req:after{content:' *';color:#c0392b}
-.btn{display:inline-block;border:1px solid #c6d0da;border-radius:6px;padding:8px 18px;font-weight:600;background:#fff}
-.pri{background:#007d38;border-color:#007d38;color:#fff}
+.f label{display:block;font-size:14px;margin-bottom:5px}
+.in{border:1px solid #999;border-radius:4px;padding:6px 8px;background:#fff;min-height:34px}
+.ro{background:#eee;color:#555}.req:before{content:'* ';color:#a94442;font-weight:700}
+.btn{display:inline-block;border:1px solid #999;border-radius:4px;padding:6px 12px;background:#fff}
+.pri{background:#024593;border-color:#024593;color:#fff}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:#6b7b8c;padding:9px 10px;border-bottom:2px solid #e3e8ee}
-td{padding:10px;border-bottom:1px solid #edf0f4;vertical-align:middle}
-.tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;background:#e6f4ee;color:#007d38;white-space:nowrap}
-.tag.y{background:#fdf1d8;color:#946200}.tag.r{background:#fbe7e7;color:#a33}.tag.b{background:#e5eefb;color:#004c94}
-.tabs{display:flex;gap:4px;border-bottom:1px solid #d5dce4;margin-bottom:16px}.tabs div{padding:8px 16px;font-weight:600;color:#6b7b8c}.tabs .on{color:#00264d;border-bottom:3px solid #007d38}
-.kpi b{display:block;font-size:34px;line-height:1.1;margin-top:6px}.kpi small{color:#6b7b8c;font-weight:600}
-.g b{color:#007d38}.w b{color:#922b45}.c b{color:#004c94}
-.bars{display:flex;align-items:flex-end;gap:14px;height:190px;border-bottom:1px solid #d5dce4;padding:0 6px}
-.bars div{flex:1;background:#004c94;border-radius:4px 4px 0 0;position:relative}.bars div span{position:absolute;top:-19px;width:100%;text-align:center;font-size:12px;font-weight:700}
-.axis{display:flex;gap:14px;padding:5px 6px 0;font-size:11px;color:#6b7b8c}.axis span{flex:1;text-align:center}
-.h{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:12px}.h em{width:130px;font-style:normal}.h i{height:14px;border-radius:3px;background:#007d38}
-.note{background:#e8f1fc;border:1px solid #c3daf5;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:14px}
-.foot{text-align:right;padding:0 14px 8px;font-size:11px;color:#8a99a8}
-.code{background:#101c29;color:#d6e2ee;font:12.5px/1.65 'DejaVu Sans Mono',monospace;border-radius:8px;padding:16px;white-space:pre}
-</style>
-<div class="top"><span style="font-weight:900;font-size:19px;color:#004c94;white-space:nowrap">Agro <span style="color:#007d38">Amazônia</span></span><div class="logo">ConectAA</div><span>Catálogo</span><span>Meus chamados</span><span>Painéis</span><div class="me">ME</div></div>
-<main><div class="crumb">Financeiro › Projetos</div><h1>Financeiro de Projetos</h1><div class="row"><div class="card kpi c"><small>Lançamentos no mês</small><b>37</b></div><div class="card kpi c"><small>Valor do mês</small><b>R$ 412 mil</b></div><div class="card kpi w"><small>Aguardando pagamento</small><b>8</b></div><div class="card kpi g"><small>Pagos</small><b>29</b></div></div><div class="card"><table><tr><th>Requisição</th><th>Projeto</th><th>Fornecedor</th><th>Vencimento</th><th>Valor</th><th>Anexo</th><th>Status</th></tr><tr><td>RITM000020</td><td>Portal de Eventos</td><td>Fornecedor A</td><td>28/12/2026</td><td>R$ 18.000,00</td><td>📎 nota.pdf</td><td><span class="tag ">Pago</span></td></tr><tr><td>RITM000021</td><td>Integração ERP</td><td>Fornecedor B</td><td>28/12/2026</td><td>R$ 42.500,00</td><td>📎 nota.pdf</td><td><span class="tag y">Aguardando</span></td></tr><tr><td>RITM000022</td><td>OCR Documentos</td><td>Fornecedor C</td><td>28/12/2026</td><td>R$ 9.800,00</td><td>📎 nota.pdf</td><td><span class="tag ">Pago</span></td></tr><tr><td>RITM000023</td><td>App de Campo</td><td>Fornecedor A</td><td>28/12/2026</td><td>R$ 27.300,00</td><td>📎 nota.pdf</td><td><span class="tag ">Pago</span></td></tr><tr><td>RITM000024</td><td>Portal de Eventos</td><td>Fornecedor D</td><td>28/12/2026</td><td>R$ 5.400,00</td><td>📎 nota.pdf</td><td><span class="tag y">Aguardando</span></td></tr></table></div></main><div class="foot">Protótipo ilustrativo · dados fictícios</div></html>
+th{text-align:left;padding:8px;border-bottom:2px solid #ddd}td{padding:8px;border-bottom:1px solid #ddd;vertical-align:middle}
+.tag{display:inline-block;padding:1px 7px;border-radius:3px;font-size:11px;background:#dff0d8;color:#2b542c;white-space:nowrap}.tag.y{background:#fcf8e3;color:#8a6d3b}.tag.r{background:#f2dede;color:#a94442}.tag.b{background:#d9edf7;color:#245269}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #d6d9de;margin-bottom:16px}.tabs div{padding:8px 14px;color:#555}.tabs .on{color:#111;font-weight:700;border-bottom:3px solid #4f52bd}
+.kpi small{display:block;font-size:14px;color:#2e3540}.kpi b{display:block;font-weight:400;font-size:40px;line-height:1.3;margin-top:10px}
+.bars{display:flex;align-items:flex-end;gap:14px;height:190px;border-bottom:1px solid #d6d9de;padding:0 6px}.bars div{flex:1;background:#00b7d4;position:relative}.bars div span{position:absolute;top:-19px;width:100%;text-align:center;font-size:12px}
+.axis{display:flex;gap:14px;padding:5px 6px 0;font-size:11px;color:#666}.axis span{flex:1;text-align:center}
+.h{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:12px}.h em{width:120px;font-style:normal}.h i{height:14px;background:#00b7d4!important;max-width:55%}
+.note{background:#d9edf7;border:1px solid #bce8f1;color:#245269;border-radius:4px;padding:10px 14px;margin-bottom:14px}
+.code{background:#101c29;color:#d6e2ee;font:12px/1.6 'DejaVu Sans Mono',monospace;border-radius:4px;padding:16px;white-space:pre-wrap}
+body.now{font-family:Lato,Carlito,'Segoe UI',sans-serif;font-size:15px;color:#20242c}
+.tb{height:52px;background:#1b1a29;color:#fff;display:flex;align-items:center;gap:28px;padding:0 24px;position:relative}.tb .pill{position:absolute;left:426px;min-width:272px;height:32px;border:1px solid #9a99a8;border-radius:16px;display:grid;place-items:center;font-weight:700;padding:0 20px}
+.tb .sb{margin-left:auto;width:220px;height:34px;border:1px solid #8c8a9e;background:#4b4963;border-radius:4px;padding:6px 12px}.tb .av{width:26px;height:26px;font-size:10px;background:#6a6890}
+.dh{height:89px;border-bottom:1px solid #cfd3da;display:flex;align-items:center;gap:12px;padding:0 24px}.dh .sq{width:32px;height:32px;border:1px solid #4f52bd;border-radius:4px;display:grid;place-items:center;color:#4f52bd}.dh h1{font:700 30px Cabin,Carlito,sans-serif}.dh .ed{margin-left:auto;border:1px solid #4f52bd;color:#4f52bd;border-radius:4px;padding:5px 16px;font-weight:700}
+.lt{height:44px;background:#e7e9ed;display:flex;align-items:center;gap:18px;padding:0 24px;font-weight:700}.lt .new{margin-left:auto;background:#4f52bd;color:#fff;border-radius:4px;padding:5px 12px}
+.lb{background:#f5f6f7;border-bottom:1px solid #d6d9de;padding:5px 10px;font-size:14px}
+.nb{padding:18px 24px 40px}
+body.now .card{border-color:#d6d9de}body.now th{border-bottom:1px solid #d6d9de}body.now .pri{background:#4f52bd;border-color:#4f52bd}body.now .pub .pri{background:#007d38;border-color:#007d38}
+.pub{padding:30px 40px}.pub h1{font-size:22px;margin-bottom:18px}
+</style><body class="now"><div class="tb"><b>ConectAA</b><span>All</span><span>Favorites</span><span></span><div class="pill">ConectAA - Projetos ☆</div><div class="sb">⌕ Search</div><span>🌐</span><span>⋮</span><span class="av">ME</span></div><div class="lt"><span>☰</span><span>▽</span><span>Financeiro de Projetos</span><span class="new">New</span></div><div class="lb">All › Financeiro › Projetos</div><div class="nb"><div class="row"><div class="card kpi c"><small>Lançamentos no mês</small><b>37</b></div><div class="card kpi c"><small>Valor do mês</small><b>R$ 412 mil</b></div><div class="card kpi w"><small>Aguardando pagamento</small><b>8</b></div><div class="card kpi g"><small>Pagos</small><b>29</b></div></div><div class="card"><table><tr><th>Requisição</th><th>Projeto</th><th>Fornecedor</th><th>Vencimento</th><th>Valor</th><th>Anexo</th><th>Status</th></tr><tr><td>RITM000020</td><td>Portal de Eventos</td><td>Fornecedor A</td><td>28/12/2026</td><td>R$ 18.000,00</td><td>📎 nota.pdf</td><td><span class="tag ">Pago</span></td></tr><tr><td>RITM000021</td><td>Integração ERP</td><td>Fornecedor B</td><td>28/12/2026</td><td>R$ 42.500,00</td><td>📎 nota.pdf</td><td><span class="tag y">Aguardando</span></td></tr><tr><td>RITM000022</td><td>OCR Documentos</td><td>Fornecedor C</td><td>28/12/2026</td><td>R$ 9.800,00</td><td>📎 nota.pdf</td><td><span class="tag ">Pago</span></td></tr><tr><td>RITM000023</td><td>App de Campo</td><td>Fornecedor A</td><td>28/12/2026</td><td>R$ 27.300,00</td><td>📎 nota.pdf</td><td><span class="tag ">Pago</span></td></tr><tr><td>RITM000024</td><td>Portal de Eventos</td><td>Fornecedor D</td><td>28/12/2026</td><td>R$ 5.400,00</td><td>📎 nota.pdf</td><td><span class="tag y">Aguardando</span></td></tr></table></div></div><div class="ft" style="height:30px;background:#fff"><span class="proto">Protótipo ilustrativo · dados fictícios</span></div></html>
